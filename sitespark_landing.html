@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SiteSpark — Your Business Deserves a Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --accent: #f5e642;
+    --accent2: #ff6b35;
+    --text: #f0ede6;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 2rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: #0a0a0a;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.25rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #fff; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(245,230,66,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,107,53,0.06) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 900px;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(245,230,66,0.3);
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: #aaa;
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    padding: 0.9rem 2rem;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,230,66,0.25); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    padding: 0.9rem 2rem;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--text); }
+
+  .hero-stat-row {
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--text);
+    letter-spacing: -0.03em;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; letter-spacing: 0.04em; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SOCIAL PROOF TICKER */
+  .ticker-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; padding: 0.75rem 0;
+    background: var(--surface);
+  }
+  .ticker {
+    display: flex; gap: 3rem; width: max-content;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  .ticker-item strong { color: var(--accent); }
+  .ticker-dot { width: 4px; height: 4px; background: var(--accent2); border-radius: 50%; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* PROBLEM SECTION */
+  section { padding: 6rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1.5rem;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+  h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  .problem-card {
+    background: var(--surface);
+    padding: 2.5rem;
+    transition: background 0.2s;
+  }
+  .problem-card:hover { background: var(--surface2); }
+  .problem-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .problem-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.65rem;
+    letter-spacing: -0.01em;
+  }
+  .problem-card p { font-size: 0.9rem; color: #888; line-height: 1.6; }
+
+  /* HOW IT WORKS */
+  .how-bg { background: var(--surface); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .step {
+    position: relative;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .step:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 3.5rem;
+    color: rgba(245,230,66,0.1);
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.04em;
+  }
+  .step h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.65rem;
+    letter-spacing: -0.01em;
+  }
+  .step p { font-size: 0.88rem; color: #888; line-height: 1.6; }
+
+  /* PACKAGES */
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .package {
+    border: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .package:hover { transform: translateY(-4px); border-color: rgba(245,230,66,0.3); }
+  .package.featured {
+    border-color: var(--accent);
+    background: rgba(245,230,66,0.03);
+  }
+  .featured-badge {
+    position: absolute; top: -1px; right: 1.5rem;
+    background: var(--accent);
+    color: #0a0a0a;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+  .package-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .package-price {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.5rem;
+    letter-spacing: -0.04em;
+    margin: 1rem 0;
+  }
+  .package-price span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+  .package-tagline { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.5; }
+  .package-features { list-style: none; margin-bottom: 2rem; }
+  .package-features li {
+    font-size: 0.85rem;
+    color: #bbb;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .package-features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+  .btn-package {
+    width: 100%;
+    padding: 0.85rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-package:hover, .package.featured .btn-package {
+    background: var(--accent);
+    color: #0a0a0a;
+    border-color: var(--accent);
+  }
+
+  /* WAITLIST */
+  .waitlist-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .waitlist-inner {
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .waitlist-inner .section-label { justify-content: center; display: block; }
+  .waitlist-inner h2 { margin-bottom: 1rem; }
+  .waitlist-inner p { color: #888; font-size: 0.95rem; line-height: 1.65; margin-bottom: 2.5rem; }
+
+  .waitlist-form {
+    display: flex; flex-direction: column; gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+  .form-row { display: flex; gap: 0.85rem; }
+  .form-row input { flex: 1; }
+  input, select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.85rem 1rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  input::placeholder { color: #555; }
+  select option { background: var(--surface); }
+
+  .btn-waitlist {
+    background: var(--accent);
+    color: #0a0a0a;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+    padding: 1rem;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  .btn-waitlist:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(245,230,66,0.2); }
+
+  .waitlist-note { font-size: 0.78rem; color: #555; }
+  .waitlist-note strong { color: var(--muted); }
+
+  .success-msg {
+    display: none;
+    background: rgba(245,230,66,0.08);
+    border: 1px solid rgba(245,230,66,0.3);
+    padding: 2rem;
+    text-align: center;
+  }
+  .success-msg.show { display: block; }
+  .success-msg h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+  }
+  .success-msg p { color: #888; font-size: 0.9rem; }
+
+  /* COUNTER */
+  .counter-strip {
+    background: var(--accent);
+    color: #0a0a0a;
+    text-align: center;
+    padding: 0.85rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+  .counter-strip span { font-weight: 800; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .footer-logo span { color: var(--accent); }
+  footer p { font-size: 0.78rem; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .problem-grid, .steps, .packages-grid { grid-template-columns: 1fr; }
+    .form-row { flex-direction: column; }
+    .hero-stat-row { gap: 1.5rem; }
+    nav { padding: 1rem 1.25rem; }
+    section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Site<span>Spark</span></div>
+  <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Now accepting early signups</div>
+    <h1>Your followers are ready.<br>Is your <em>website?</em></h1>
+    <p class="hero-sub">You've built an audience on Facebook, Instagram, or TikTok — but when people search for your business, there's nothing there. SiteSpark builds you a professional website in days, not months.</p>
+    <div class="hero-actions">
+      <a href="#waitlist" class="btn-primary">Get Early Access →</a>
+      <a href="#how" class="btn-ghost">See How It Works</a>
+    </div>
+    <div class="hero-stat-row">
+      <div class="stat">
+        <span class="stat-num">72<span>%</span></span>
+        <span class="stat-label">of customers check your website before buying</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3<span>days</span></span>
+        <span class="stat-label">average time to launch your new site</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">$0</span>
+        <span class="stat-label">to join our early access waitlist</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item"><span class="ticker-dot"></span> Hair salons <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Food trucks <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Personal trainers <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Event photographers <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Nail technicians <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Clothing brands <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Catering businesses <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Music artists <strong>→ now live</strong></div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><span class="ticker-dot"></span> Hair salons <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Food trucks <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Personal trainers <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Event photographers <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Nail technicians <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Clothing brands <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Catering businesses <strong>→ now live</strong></div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Music artists <strong>→ now live</strong></div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">The Problem</div>
+    <h2>Social media is rented land.<br>A website is <em>yours.</em></h2>
+    <p style="color:#888; max-width:520px; line-height:1.65; font-size:0.95rem; margin-top:0.5rem;">
+      You've done the hard part — you built an audience. But without a website, you're leaving money on the table every single day.
+    </p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="problem-icon">📉</span>
+        <h3>Social algorithms change overnight</h3>
+        <p>One update and your reach drops 80%. A website gives you a home base that no platform can take away from you.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">🔍</span>
+        <h3>Customers can't find you on Google</h3>
+        <p>When someone searches "[your city] + [your service]", you don't show up. Your competitor does — and they get the sale.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">💸</span>
+        <h3>You look less legit without one</h3>
+        <p>A website signals trust. Clients with big budgets will often pass on a business that only has a Facebook page.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">🔗</span>
+        <h3>No single place to send people</h3>
+        <p>You're juggling DMs, WhatsApp, and bio links. A website puts your bookings, services, and contact all in one place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg" id="how">
+  <div class="section-inner">
+    <div class="section-label">How It Works</div>
+    <h2>From zero to live in <em>72 hours.</em></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Tell us about your business</h3>
+        <p>Fill out a short intake form. Share your Instagram or Facebook so we can pull your brand vibe, photos, and story automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>We design & build it</h3>
+        <p>Our team creates a fully custom website with your branding, services, pricing, and contact info. No templates. No DIY headaches.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>You approve & go live</h3>
+        <p>We send you a preview. You give us the thumbs up (or request tweaks). We launch it and hand you the keys — fully yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">Packages</div>
+    <h2>Simple pricing, <em>no surprises.</em></h2>
+    <div class="packages-grid">
+      <div class="package">
+        <div class="package-name">Starter</div>
+        <div class="package-price">$299 <span>one-time</span></div>
+        <div class="package-tagline">Perfect for solo creators and small businesses just getting started online.</div>
+        <ul class="package-features">
+          <li>1-page professional website</li>
+          <li>Mobile-friendly design</li>
+          <li>Contact form + social links</li>
+          <li>1 round of revisions</li>
+          <li>Launch in 72 hours</li>
+        </ul>
+        <button class="btn-package" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Get Early Access</button>
+      </div>
+      <div class="package featured">
+        <div class="featured-badge">Most Popular</div>
+        <div class="package-name">Growth</div>
+        <div class="package-price">$599 <span>one-time</span></div>
+        <div class="package-tagline">For growing businesses ready to turn their online presence into real revenue.</div>
+        <ul class="package-features">
+          <li>Up to 5 pages</li>
+          <li>Booking / inquiry system</li>
+          <li>Google-optimized (SEO)</li>
+          <li>3 rounds of revisions</li>
+          <li>Launch in 5 business days</li>
+        </ul>
+        <button class="btn-package" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Get Early Access</button>
+      </div>
+      <div class="package">
+        <div class="package-name">Pro</div>
+        <div class="package-price">$999 <span>one-time</span></div>
+        <div class="package-tagline">For established businesses that need a full-featured, sales-ready website.</div>
+        <ul class="package-features">
+          <li>Up to 10 pages</li>
+          <li>Online store / payments</li>
+          <li>Blog + content setup</li>
+          <li>Unlimited revisions (30 days)</li>
+          <li>Priority launch in 3 days</li>
+        </ul>
+        <button class="btn-package" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Get Early Access</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER STRIP -->
+<div class="counter-strip">
+  🔥 <span id="counter">47</span> people have already joined the waitlist — early members get <span>20% off</span> their first site
+</div>
+
+<!-- WAITLIST -->
+<section class="waitlist-section" id="waitlist">
+  <div class="section-inner">
+    <div class="waitlist-inner">
+      <div class="section-label">Join the Waitlist</div>
+      <h2>Get your site <em>first.</em></h2>
+      <p>We're launching soon and taking on a limited number of clients in our first batch. Join the waitlist to lock in your early-access discount and be first in line.</p>
+
+      <div id="form-wrap">
+        <div class="waitlist-form">
+          <div class="form-row">
+            <input type="text" id="fname" placeholder="First name" />
+            <input type="text" id="lname" placeholder="Last name" />
+          </div>
+          <input type="email" id="email" placeholder="Your email address" />
+          <input type="text" id="business" placeholder="Your business name (or Instagram / Facebook handle)" />
+          <select id="type">
+            <option value="" disabled selected>What type of business do you have?</option>
+            <option>Beauty / Hair / Nails</option>
+            <option>Food / Catering / Restaurant</option>
+            <option>Fitness / Coaching</option>
+            <option>Photography / Videography</option>
+            <option>Music / Entertainment</option>
+            <option>Clothing / Fashion Brand</option>
+            <option>Consulting / Freelancing</option>
+            <option>Other</option>
+          </select>
+          <button class="btn-waitlist" onclick="submitWaitlist()">Reserve My Spot →</button>
+        </div>
+        <p class="waitlist-note">No credit card needed. <strong>Early members get 20% off.</strong> We'll reach out personally when it's your turn.</p>
+      </div>
+
+      <div class="success-msg" id="success">
+        <h3>🎉 You're on the list!</h3>
+        <p>We'll be in touch soon with your early access details. Keep an eye on your inbox — your spot is reserved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Site<span>Spark</span></div>
+  <p>© 2026 SiteSpark. Built for the businesses that social media built.</p>
+</footer>
+
+<script>
+  // Animate counter
+  let count = 47;
+  setInterval(() => {
+    if (Math.random() > 0.7) {
+      count++;
+      document.getElementById('counter').textContent = count;
+    }
+  }, 8000);
+
+  // Waitlist submit
+  function submitWaitlist() {
+    const email = document.getElementById('email').value;
+    const fname = document.getElementById('fname').value;
+    const type = document.getElementById('type').value;
+
+    if (!fname || !email || !email.includes('@')) {
+      alert('Please fill in your name and a valid email to join the waitlist.');
+      return;
+    }
+
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('success').classList.add('show');
+    count++;
+    document.getElementById('counter').textContent = count;
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step, .package, .problem-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

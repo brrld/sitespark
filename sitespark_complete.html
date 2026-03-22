@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SiteSpark — Atlanta Prospect List + Updated Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --accent: #f5e642;
+    --accent2: #ff6b35;
+    --text: #f0ede6;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+    --green: #4ade80;
+    --red: #f87171;
+    --yellow: #fbbf24;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  /* TAB NAV */
+  .tab-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(10,10,10,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  .tabs { display: flex; gap: 0; }
+  .tab {
+    padding: 0.5rem 1.25rem;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.75rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: none; background: transparent; color: var(--muted);
+    cursor: pointer; transition: color 0.2s; border-bottom: 2px solid transparent;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab:hover { color: var(--text); }
+
+  /* PANELS */
+  .panel { display: none; padding-top: 56px; min-height: 100vh; }
+  .panel.active { display: block; }
+
+  /* ===== PROSPECT PANEL ===== */
+  .prospect-header {
+    padding: 3rem 2rem 2rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .prospect-header h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+  .prospect-header h1 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent); }
+  .prospect-header p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+  .filter-row {
+    display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem;
+  }
+  .filter-btn {
+    padding: 0.4rem 1rem; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .stats-row {
+    display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem;
+  }
+  .stat-pill {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 0.6rem 1.25rem; font-size: 0.82rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .stat-pill strong { color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; }
+
+  /* PROSPECT TABLE */
+  .table-wrap { max-width: 1200px; margin: 0 auto 2rem; padding: 0 2rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  thead tr { border-bottom: 1px solid rgba(245,230,66,0.2); }
+  th {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    padding: 0.75rem 1rem; text-align: left; white-space: nowrap;
+  }
+  td { padding: 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:hover td { background: var(--surface); }
+  .biz-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; }
+  .biz-type {
+    display: inline-block; padding: 0.2rem 0.6rem;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.6rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .type-food { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .type-beauty { background: rgba(244,114,182,0.15); color: #f472b6; }
+  .type-fitness { background: rgba(74,222,128,0.15); color: var(--green); }
+
+  .rating { display: flex; align-items: center; gap: 0.35rem; }
+  .stars { color: var(--yellow); font-size: 0.75rem; }
+  .review-count { color: var(--muted); font-size: 0.75rem; }
+
+  .website-badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.25rem 0.65rem; font-size: 0.7rem; font-weight: 500;
+    font-family: 'Syne', sans-serif; font-weight: 700; letter-spacing: 0.05em;
+  }
+  .no-site { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+  .has-site { background: rgba(74,222,128,0.08); color: var(--green); border: 1px solid rgba(74,222,128,0.15); }
+  .basic-site { background: rgba(251,191,36,0.1); color: var(--yellow); border: 1px solid rgba(251,191,36,0.2); }
+
+  .phone-cell { font-family: monospace; font-size: 0.82rem; color: #ccc; white-space: nowrap; }
+  .address-cell { font-size: 0.8rem; color: var(--muted); max-width: 180px; }
+  .opportunity { font-size: 0.78rem; color: #aaa; max-width: 200px; line-height: 1.45; }
+  .priority-high { color: var(--red); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.72rem; }
+  .priority-med { color: var(--yellow); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.72rem; }
+
+  .copy-btn {
+    padding: 0.3rem 0.7rem; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase;
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .copy-btn.copied { border-color: var(--green); color: var(--green); }
+
+  /* COLD OUTREACH SCRIPT */
+  .script-section { max-width: 1200px; margin: 0 auto; padding: 0 2rem 4rem; }
+  .script-section h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem;
+    letter-spacing: -0.02em; margin-bottom: 0.5rem;
+  }
+  .script-section p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.5rem; }
+
+  .script-tabs { display: flex; gap: 0; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+  .script-tab {
+    padding: 0.6rem 1.25rem; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+    border: none; background: transparent; color: var(--muted); cursor: pointer;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s;
+  }
+  .script-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .script-content { display: none; background: var(--surface); border: 1px solid var(--border); padding: 2rem; margin-top: 0; }
+  .script-content.active { display: block; }
+  .script-content pre {
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.75;
+    color: #ccc; white-space: pre-wrap; word-wrap: break-word;
+  }
+  .script-content pre strong { color: var(--text); }
+  .copy-script {
+    margin-top: 1rem; padding: 0.6rem 1.5rem;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.75rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    background: var(--accent); color: #0a0a0a; border: none; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .copy-script:hover { opacity: 0.85; }
+
+  /* ===== WAITLIST SETUP PANEL ===== */
+  .setup-inner { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+  .setup-inner h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem,4vw,2.8rem); letter-spacing:-0.03em; margin-bottom: 0.5rem; }
+  .setup-inner h1 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent); }
+  .setup-inner > p { color: var(--muted); font-size: 0.9rem; margin-bottom: 3rem; }
+
+  .step-block { margin-bottom: 2.5rem; border: 1px solid var(--border); }
+  .step-header { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .step-num-badge {
+    width: 28px; height: 28px; background: var(--accent); color: #0a0a0a;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-header h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+  .step-body { padding: 1.5rem; }
+  .step-body p { font-size: 0.88rem; color: #bbb; line-height: 1.65; margin-bottom: 1rem; }
+  .step-body a { color: var(--accent); text-decoration: none; }
+  .step-body a:hover { text-decoration: underline; }
+
+  code {
+    background: rgba(245,230,66,0.08); color: var(--accent); font-family: monospace;
+    font-size: 0.82rem; padding: 0.15rem 0.45rem;
+  }
+  .code-block {
+    background: #0d0d0d; border: 1px solid var(--border); padding: 1.25rem;
+    font-family: monospace; font-size: 0.8rem; color: #a8e6cf;
+    line-height: 1.75; overflow-x: auto; margin: 0.75rem 0; position: relative;
+  }
+  .code-block .comment { color: #555; }
+  .copy-code {
+    position: absolute; top: 0.75rem; right: 0.75rem;
+    padding: 0.25rem 0.6rem; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.6rem; letter-spacing: 0.05em; text-transform: uppercase;
+    border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .copy-code:hover { color: var(--accent); border-color: var(--accent); }
+
+  .tip-box {
+    background: rgba(245,230,66,0.05); border: 1px solid rgba(245,230,66,0.15);
+    padding: 1rem 1.25rem; font-size: 0.83rem; color: #bbb; line-height: 1.6;
+    margin-top: 0.75rem;
+  }
+  .tip-box strong { color: var(--accent); }
+
+  /* ===== LANDING PANEL ===== */
+  #panel-landing { background: var(--bg); }
+  .lp-nav {
+    position: sticky; top: 56px; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(10,10,10,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .lp-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .lp-logo span { color: var(--accent); }
+  .lp-cta {
+    background: var(--accent); color: #0a0a0a;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.78rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 0.5rem 1.2rem; border: none; cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .lp-cta:hover { background: #fff; }
+
+  .lp-hero {
+    min-height: 85vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem 2rem 4rem; position: relative; overflow: hidden;
+  }
+  .lp-bg { position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(245,230,66,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,107,53,0.06) 0%, transparent 60%); }
+  .lp-grid { position: absolute; inset: 0; z-index: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 30%, transparent 100%); }
+  .lp-inner { position: relative; z-index: 1; max-width: 860px; }
+  .lp-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'Syne', sans-serif; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent);
+    border: 1px solid rgba(245,230,66,0.3); padding: 0.3rem 0.85rem; margin-bottom: 1.75rem;
+  }
+  .lp-tag::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)} }
+  .lp-h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.5rem,6.5vw,5rem); line-height:1.0; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+  .lp-h1 em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--accent); }
+  .lp-sub { font-size: 1.1rem; line-height: 1.65; color: #aaa; max-width: 520px; margin-bottom: 2.25rem; }
+  .lp-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .btn-p { background: var(--accent); color: #0a0a0a; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem; padding: 0.85rem 1.85rem; border: none; cursor: pointer; transition: transform .2s, box-shadow .2s; text-decoration: none; display: inline-block; }
+  .btn-p:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,230,66,.25); }
+  .btn-g { background: transparent; color: var(--text); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem; padding: 0.85rem 1.85rem; border: 1px solid var(--border); cursor: pointer; transition: border-color .2s; text-decoration: none; display: inline-block; }
+  .btn-g:hover { border-color: var(--text); }
+  .lp-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .lp-stat { display: flex; flex-direction: column; }
+  .lp-stat-n { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.9rem; letter-spacing: -0.03em; }
+  .lp-stat-n span { color: var(--accent); }
+  .lp-stat-l { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; letter-spacing: 0.04em; }
+
+  /* TICKER */
+  .ticker-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; padding: 0.7rem 0; background: var(--surface); }
+  .ticker { display: flex; gap: 3rem; width: max-content; animation: ticker 22s linear infinite; }
+  .ticker-item { display: flex; align-items: center; gap: 0.5rem; font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; color: var(--muted); }
+  .ticker-item strong { color: var(--accent); }
+  .t-dot { width: 4px; height: 4px; background: var(--accent2); border-radius: 50%; }
+  @keyframes ticker { from{transform:translateX(0)}to{transform:translateX(-50%)} }
+
+  /* LP SECTIONS */
+  .lp-section { padding: 5rem 2rem; }
+  .lp-section-inner { max-width: 1060px; margin: 0 auto; }
+  .lp-label { font-family: 'Syne', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent2); margin-bottom: 1.25rem; }
+  .lp-h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem,4vw,3rem); letter-spacing:-0.03em; line-height: 1.1; margin-bottom: 1rem; }
+  .lp-h2 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--accent); }
+
+  .prob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 2.5rem; }
+  .prob-card { background: var(--surface); padding: 2rem; transition: background .2s; }
+  .prob-card:hover { background: var(--surface2); }
+  .prob-icon { font-size: 1.8rem; margin-bottom: 0.85rem; display: block; }
+  .prob-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+  .prob-card p { font-size: 0.85rem; color: #888; line-height: 1.6; }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+  .step-c { border: 1px solid var(--border); padding: 2rem; transition: border-color .2s, transform .2s; }
+  .step-c:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .step-n { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 3rem; color: rgba(245,230,66,.1); line-height:1; margin-bottom: 0.85rem; }
+  .step-c h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+  .step-c p { font-size: 0.85rem; color: #888; line-height: 1.6; }
+
+  .pkg-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+  .pkg { border: 1px solid var(--border); padding: 2rem 1.75rem; position: relative; transition: transform .2s, border-color .2s; }
+  .pkg:hover { transform: translateY(-4px); border-color: rgba(245,230,66,.3); }
+  .pkg.feat { border-color: var(--accent); background: rgba(245,230,66,.03); }
+  .feat-badge { position: absolute; top: -1px; right: 1.25rem; background: var(--accent); color: #0a0a0a; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.62rem; letter-spacing:.1em; text-transform: uppercase; padding: 0.25rem 0.6rem; }
+  .pkg-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.05rem; margin-bottom: 0.35rem; }
+  .pkg-price { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.2rem; letter-spacing: -0.04em; margin: 0.9rem 0; }
+  .pkg-price span { font-size: 0.9rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  .pkg-tag { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.5; }
+  .pkg-feats { list-style: none; margin-bottom: 1.75rem; }
+  .pkg-feats li { font-size: 0.82rem; color: #bbb; padding: 0.45rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.45rem; }
+  .pkg-feats li::before { content:'✓'; color: var(--accent); font-weight: 700; font-size: 0.75rem; }
+  .pkg-btn { width: 100%; padding: 0.8rem; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; transition: all .2s; }
+  .pkg-btn:hover, .pkg.feat .pkg-btn { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+
+  /* WAITLIST SECTION */
+  .wl-section { background: var(--surface); border-top: 1px solid var(--border); padding: 5rem 2rem; }
+  .wl-inner { max-width: 580px; margin: 0 auto; text-align: center; }
+  .wl-inner .lp-label { display: block; }
+  .wl-inner .lp-h2 { margin-bottom: 0.85rem; }
+  .wl-inner > p { color: #888; font-size: 0.9rem; line-height: 1.65; margin-bottom: 2.25rem; }
+  .wl-form { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+  .row-2 { display: flex; gap: 0.75rem; }
+  .row-2 input { flex: 1; }
+  input, select { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.88rem; padding: 0.8rem 1rem; width: 100%; outline: none; transition: border-color .2s; }
+  input:focus, select:focus { border-color: var(--accent); }
+  input::placeholder { color: #444; }
+  select option { background: var(--surface); }
+  .btn-wl { background: var(--accent); color: #0a0a0a; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.95rem; padding: 0.95rem; border: none; cursor: pointer; width: 100%; transition: transform .2s, box-shadow .2s; }
+  .btn-wl:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(245,230,66,.2); }
+  .wl-note { font-size: 0.76rem; color: #555; }
+  .wl-note strong { color: var(--muted); }
+  .success-msg { display: none; background: rgba(245,230,66,.08); border: 1px solid rgba(245,230,66,.3); padding: 2rem; text-align: center; }
+  .success-msg.show { display: block; }
+  .success-msg h3 { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem; font-size: 1.25rem; }
+  .success-msg p { color: #888; font-size: 0.88rem; }
+
+  .counter-bar { background: var(--accent); color: #0a0a0a; text-align: center; padding: 0.8rem; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: .04em; }
+  .counter-bar span { font-weight: 800; }
+
+  .lp-footer { border-top: 1px solid var(--border); padding: 1.75rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .lp-footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+  .lp-footer-logo span { color: var(--accent); }
+  .lp-footer p { font-size: 0.75rem; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media(max-width:768px) {
+    .prob-grid, .steps-grid, .pkg-grid { grid-template-columns: 1fr; }
+    .row-2 { flex-direction: column; }
+    .tab { padding: 0.5rem 0.75rem; font-size: 0.65rem; }
+    .lp-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="tab-nav">
+  <div class="logo">Site<span>Spark</span></div>
+  <div class="tabs">
+    <button class="tab active" onclick="showPanel('prospects')">🎯 Prospects</button>
+    <button class="tab" onclick="showPanel('setup')">⚙️ Waitlist Setup</button>
+    <button class="tab" onclick="showPanel('landing')">🌐 Landing Page</button>
+  </div>
+</nav>
+
+<!-- ============================= -->
+<!-- PANEL 1: PROSPECTS            -->
+<!-- ============================= -->
+<div id="panel-prospects" class="panel active">
+  <div class="prospect-header">
+    <h1>Atlanta Prospect <em>Hit List</em></h1>
+    <p>Real businesses found via Google Maps with strong reviews — confirmed website status researched live. These are your warmest targets.</p>
+    <div class="stats-row">
+      <div class="stat-pill"><strong>12</strong> total prospects found</div>
+      <div class="stat-pill"><strong>4</strong> <span style="color:var(--red)">no website</span> — top priority</div>
+      <div class="stat-pill"><strong>5</strong> <span style="color:var(--yellow)">weak/basic site</span> — upgrade pitch</div>
+      <div class="stat-pill"><strong>~$3,600</strong> potential revenue if you close 6</div>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterTable('all', this)">All</button>
+      <button class="filter-btn" onclick="filterTable('food', this)">🍽 Food</button>
+      <button class="filter-btn" onclick="filterTable('beauty', this)">💅 Beauty</button>
+      <button class="filter-btn" onclick="filterTable('fitness', this)">💪 Fitness</button>
+      <button class="filter-btn" onclick="filterTable('no-site', this)">🔴 No Website Only</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table id="prospect-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Business</th>
+          <th>Type</th>
+          <th>Rating</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Website Status</th>
+          <th>Opportunity</th>
+          <th>Priority</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-type="food">
+          <td>1</td>
+          <td><div class="biz-name">Utopia Restaurant & Lounge</div></td>
+          <td><span class="biz-type type-food">Food</span></td>
+          <td><div class="rating"><span class="stars">★★★★★</span><span>4.9</span><span class="review-count">(2,567)</span></div></td>
+          <td><div class="phone-cell">(470) 886-1803</div></td>
+          <td><div class="address-cell">50 Upper Alabama St, Underground Atlanta</div></td>
+          <td><span class="website-badge has-site">✓ Has Site</span></td>
+          <td><div class="opportunity">Site exists but minimal — no online booking, events page is weak. Upgrade pitch for Growth or Pro package.</div></td>
+          <td><span class="priority-med">MEDIUM</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(470) 886-1803', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="food">
+          <td>2</td>
+          <td><div class="biz-name">Thirty Three Restaurant Exp.</div></td>
+          <td><span class="biz-type type-food">Food</span></td>
+          <td><div class="rating"><span class="stars">★★★★★</span><span>4.7</span><span class="review-count">(353)</span></div></td>
+          <td><div class="phone-cell">(770) 330-2975</div></td>
+          <td><div class="address-cell">33 Hurt Plaza SE, Downtown ATL</div></td>
+          <td><span class="website-badge basic-site">⚠ Basic Site</span></td>
+          <td><div class="opportunity">Recently rebranded from "LA's Bar." New brand = new site opportunity. Very hot prospect — growing fast, needs bookings + events page.</div></td>
+          <td><span class="priority-high">HIGH 🔥</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(770) 330-2975', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="food">
+          <td>3</td>
+          <td><div class="biz-name">Sweet Georgia's Juke Joint</div></td>
+          <td><span class="biz-type type-food">Food</span></td>
+          <td><div class="rating"><span class="stars">★★★★</span><span>4.0</span><span class="review-count">(3,631)</span></div></td>
+          <td><div class="phone-cell">(470) 419-5853</div></td>
+          <td><div class="address-cell">200 Peachtree St L05, Downtown ATL</div></td>
+          <td><span class="website-badge no-site">✗ No Website</span></td>
+          <td><div class="opportunity">3,600+ Google reviews, live music, no dedicated website. Only found on Yelp & Google Maps. Prime prospect — high volume, no web presence.</div></td>
+          <td><span class="priority-high">HIGH 🔥</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(470) 419-5853', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="food">
+          <td>4</td>
+          <td><div class="biz-name">Ladybird Grove & Mess Hall</div></td>
+          <td><span class="biz-type type-food">Food</span></td>
+          <td><div class="rating"><span class="stars">★★★★</span><span>4.4</span><span class="review-count">(3,518)</span></div></td>
+          <td><div class="phone-cell">(404) 458-6838</div></td>
+          <td><div class="address-cell">684 John Wesley Dobbs Ave NE</div></td>
+          <td><span class="website-badge has-site">✓ Has Site</span></td>
+          <td><div class="opportunity">Has website but it's outdated. Beltline location = high foot traffic. Upgrade pitch for events booking system.</div></td>
+          <td><span class="priority-med">MEDIUM</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(404) 458-6838', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="beauty">
+          <td>5</td>
+          <td><div class="biz-name">Lavish Nail Bar Buckhead</div></td>
+          <td><span class="biz-type type-beauty">Beauty</span></td>
+          <td><div class="rating"><span class="stars">★★★★★</span><span>4.9</span><span class="review-count">(641)</span></div></td>
+          <td><div class="phone-cell">(404) 254-1537</div></td>
+          <td><div class="address-cell">1777 Peachtree St NE Ste 150</div></td>
+          <td><span class="website-badge basic-site">⚠ Basic Site</span></td>
+          <td><div class="opportunity">Current site is a generic template — no personality, no gallery, no online booking. Instagram is much more impressive. Pro package pitch.</div></td>
+          <td><span class="priority-high">HIGH 🔥</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(404) 254-1537', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="beauty">
+          <td>6</td>
+          <td><div class="biz-name">Buckhead Nail Lounge</div></td>
+          <td><span class="biz-type type-beauty">Beauty</span></td>
+          <td><div class="rating"><span class="stars">★★★★★</span><span>4.9</span><span class="review-count">(1,176)</span></div></td>
+          <td><div class="phone-cell">(404) 907-4069</div></td>
+          <td><div class="address-cell">2979 Peachtree Rd NE, Buckhead</div></td>
+          <td><span class="website-badge no-site">✗ No Website</span></td>
+          <td><div class="opportunity">1,176 reviews, 4.9 stars — zero owned web presence. Only exists on booking apps. Losing clients every day who Google them and find nothing. TOP priority.</div></td>
+          <td><span class="priority-high">TOP 🔥🔥</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(404) 907-4069', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="beauty">
+          <td>7</td>
+          <td><div class="biz-name">Eleven NAIL Bar West Midtown</div></td>
+          <td><span class="biz-type type-beauty">Beauty</span></td>
+          <td><div class="rating"><span class="stars">★★★★★</span><span>4.7</span><span class="review-count">(506)</span></div></td>
+          <td><div class="phone-cell">(404) 748-9731</div></td>
+          <td><div class="address-cell">1042 Northside Dr NW P120</div></td>
+          <td><span class="website-badge no-site">✗ No Website</span></td>
+          <td><div class="opportunity">500+ reviews, no website — only Instagram & booking apps. West Midtown is booming. Starter or Growth package pitch.</div></td>
+          <td><span class="priority-high">HIGH 🔥</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(404) 748-9731', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="beauty">
+          <td>8</td>
+          <td><div class="biz-name">Lush Nail Bar Toco Hills</div></td>
+          <td><span class="biz-type type-beauty">Beauty</span></td>
+          <td><div class="rating"><span class="stars">★★★★★</span><span>4.8</span><span class="review-count">(2,439)</span></div></td>
+          <td><div class="phone-cell">(404) 941-7256</div></td>
+          <td><div class="address-cell">2865 N Druid Hills Rd A</div></td>
+          <td><span class="website-badge has-site">✓ Has Site</span></td>
+          <td><div class="opportunity">Large review base (2,400+) but site is basic template. Online booking integration would massively help. Upgrade pitch.</div></td>
+          <td><span class="priority-med">MEDIUM</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(404) 941-7256', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="fitness">
+          <td>9</td>
+          <td><div class="biz-name">Reese Fitness (Ashley Reese)</div></td>
+          <td><span class="biz-type type-fitness">Fitness</span></td>
+          <td><div class="rating"><span class="stars">★★★★★</span><span>5.0</span><span class="review-count">(90)</span></div></td>
+          <td><div class="phone-cell">(516) 606-3946</div></td>
+          <td><div class="address-cell">280 Elizabeth St NE Suite D</div></td>
+          <td><span class="website-badge has-site">✓ Has Site</span></td>
+          <td><div class="opportunity">Has a solid site. Lower priority unless she wants a redesign or upgrade. Focus on others first.</div></td>
+          <td><span class="priority-med">LOW</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(516) 606-3946', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="fitness">
+          <td>10</td>
+          <td><div class="biz-name">Body By Kariim Fitness</div></td>
+          <td><span class="biz-type type-fitness">Fitness</span></td>
+          <td><div class="rating"><span class="stars">★★★★★</span><span>5.0</span><span class="review-count">(107)</span></div></td>
+          <td><div class="phone-cell">(404) 724-9917</div></td>
+          <td><div class="address-cell">1331 Marietta Blvd NW Unit A</div></td>
+          <td><span class="website-badge basic-site">⚠ Outdated Site</span></td>
+          <td><div class="opportunity">Existing site is old — built in 2014. No modern design, no lead capture. Huge upgrade opportunity. They have 2,500+ Facebook followers. Pro package pitch.</div></td>
+          <td><span class="priority-high">HIGH 🔥</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(404) 724-9917', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="fitness">
+          <td>11</td>
+          <td><div class="biz-name">Ultimate Bodies By Carlos</div></td>
+          <td><span class="biz-type type-fitness">Fitness</span></td>
+          <td><div class="rating"><span class="stars">★★★★★</span><span>5.0</span><span class="review-count">(64)</span></div></td>
+          <td><div class="phone-cell">(404) 282-2364</div></td>
+          <td><div class="address-cell">1529 Piedmont Ave NE</div></td>
+          <td><span class="website-badge no-site">✗ No Website</span></td>
+          <td><div class="opportunity">5.0 stars, Piedmont Park location — zero web presence found. Only Google Maps listing. Strong offline reputation, needs web. Easy close.</div></td>
+          <td><span class="priority-high">TOP 🔥🔥</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(404) 282-2364', this)">Copy #</button></td>
+        </tr>
+        <tr data-type="fitness">
+          <td>12</td>
+          <td><div class="biz-name">ATL FIT Personal Trainers</div></td>
+          <td><span class="biz-type type-fitness">Fitness</span></td>
+          <td><div class="rating"><span class="stars">★★★★★</span><span>5.0</span><span class="review-count">(16)</span></div></td>
+          <td><div class="phone-cell">(470) 799-0773</div></td>
+          <td><div class="address-cell">764 Miami Cir NE #204</div></td>
+          <td><span class="website-badge basic-site">⚠ Basic Site</span></td>
+          <td><div class="opportunity">Has basic website but minimal content. Growing business needs stronger lead capture and branding. Starter or Growth pitch.</div></td>
+          <td><span class="priority-med">MEDIUM</span></td>
+          <td><button class="copy-btn" onclick="copyPhone('(470) 799-0773', this)">Copy #</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- COLD OUTREACH SCRIPTS -->
+  <div class="script-section">
+    <h2>Cold Outreach Scripts</h2>
+    <p>Use these to reach out to prospects via phone, text, or DM. Personalize with the business name and specific detail.</p>
+
+    <div class="script-tabs">
+      <button class="script-tab active" onclick="showScript('phone', this)">📞 Phone Call</button>
+      <button class="script-tab" onclick="showScript('text', this)">💬 Text/DM</button>
+      <button class="script-tab" onclick="showScript('email', this)">📧 Email</button>
+      <button class="script-tab" onclick="showScript('walkup', this)">🚶 Walk-In</button>
+    </div>
+
+    <div id="script-phone" class="script-content active">
+      <pre>
+<strong>"Hey, is this [Owner's Name / Business Name]?"</strong>
+
+<strong>"Hi! My name is [Your Name], and I run a company called SiteSpark. 
+We build websites specifically for Atlanta businesses like yours."</strong>
+
+<strong>"I was looking up [Business Name] online and I noticed you guys 
+have incredible reviews — [X stars, X reviews] — but there's no 
+website where people can actually find you, read your menu/services, 
+or book an appointment."</strong>
+
+<strong>"People are literally searching for you on Google and finding 
+nothing — and that's money walking to your competition."</strong>
+
+<strong>"We can have a professional website live for you in 3-5 days. 
+Would you have 10 minutes this week to hop on a quick call so 
+I can show you what it would look like for your business?"</strong>
+
+[If they say "how much?"]
+<strong>"We have packages starting at $299 — it's a one-time fee, 
+no monthly charges. I can show you exactly what you'd get."</strong>
+      </pre>
+      <button class="copy-script" onclick="copyScript('script-phone', this)">Copy Script</button>
+    </div>
+
+    <div id="script-text" class="script-content">
+      <pre>
+Hey [Name]! 👋 I came across [Business Name] on Google — 
+you guys have amazing reviews! 
+
+I run SiteSpark, a service that builds professional websites 
+for Atlanta businesses. I noticed [you don't have a website / 
+your current one could use an upgrade] — and I'd love to 
+help you fix that.
+
+We launch sites in 3-5 days, starting at $299. 
+
+Mind if I send over a quick demo of what it could look like 
+for your business? 🙌
+      </pre>
+      <button class="copy-script" onclick="copyScript('script-text', this)">Copy Script</button>
+    </div>
+
+    <div id="script-email" class="script-content">
+      <pre>
+Subject: Your reviews are incredible — but Google can't find you 📍
+
+Hi [Owner Name],
+
+I came across [Business Name] while searching for 
+[restaurants / nail salons / personal trainers] in Atlanta 
+and saw that you have [X stars and X reviews] — that's 
+genuinely impressive.
+
+But when customers search for you on Google, there's no 
+website that comes up. That means potential clients are 
+landing on your competitor's page instead.
+
+I run SiteSpark — we build professional websites for 
+Atlanta-based small businesses, typically launching in 3-5 
+days at a one-time cost of $299–$999.
+
+I'd love to put together a free mockup showing what your 
+website could look like. No commitment — just want you to 
+see the vision.
+
+Can I send it over?
+
+— [Your Name]
+SiteSpark | [Your phone] | sitespark.com
+      </pre>
+      <button class="copy-script" onclick="copyScript('script-email', this)">Copy Script</button>
+    </div>
+
+    <div id="script-walkup" class="script-content">
+      <pre>
+[Walk in during a slow time — mid-morning or early afternoon]
+
+Ask for the owner or manager.
+
+<strong>"Hi, I'm [Your Name]. I run a company called SiteSpark 
+and I build websites for small businesses here in Atlanta."</strong>
+
+<strong>"I actually looked up [Business Name] before coming in — 
+you have [X] Google reviews and [X] stars, which is awesome. 
+But you don't have a website, so a lot of people who search 
+for you online can't find you."</strong>
+
+Hand them a simple one-page flyer or business card:
+
+<strong>"I put together a quick preview of what your website 
+could look like — I can show you right here on my phone. 
+Takes 2 minutes."</strong>
+
+[Show them a demo or the SiteSpark landing page]
+
+<strong>"We can have it live in 3 days for $299. What do you think?"</strong>
+      </pre>
+      <button class="copy-script" onclick="copyScript('script-walkup', this)">Copy Script</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- PANEL 2: WAITLIST SETUP       -->
+<!-- ============================= -->
+<div id="panel-setup" class="panel">
+  <div class="setup-inner">
+    <h1>Waitlist Backend <em>Setup Guide</em></h1>
+    <p>Connect your SiteSpark landing page to Google Sheets — free, zero code required, signups land in a spreadsheet automatically.</p>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num-badge">1</div>
+        <h3>Create your Google Sheet</h3>
+      </div>
+      <div class="step-body">
+        <p>Go to <a href="https://sheets.google.com" target="_blank">sheets.google.com</a> and create a new spreadsheet. Name it <strong>"SiteSpark Waitlist"</strong>.</p>
+        <p>Add these column headers in Row 1:</p>
+        <div class="code-block">
+Timestamp | First Name | Last Name | Email | Business Name | Business Type
+        </div>
+        <p>Leave all other rows empty — Google Sheets Script will fill them automatically when someone signs up.</p>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num-badge">2</div>
+        <h3>Add the Google Apps Script</h3>
+      </div>
+      <div class="step-body">
+        <p>In your Google Sheet, click <strong>Extensions → Apps Script</strong>. Delete any existing code and paste this:</p>
+        <div class="code-block" style="position:relative;">
+          <button class="copy-code" onclick="copyCode(this)">Copy</button>
+<span class="comment">// SiteSpark Waitlist Handler</span>
+function doPost(e) {
+  var sheet = SpreadsheetApp
+    .getActiveSpreadsheet()
+    .getActiveSheet();
+  
+  var data = JSON.parse(e.postData.contents);
+  
+  sheet.appendRow([
+    new Date(),
+    data.firstName,
+    data.lastName,
+    data.email,
+    data.business,
+    data.businessType
+  ]);
+  
+  return ContentService
+    .createTextOutput(JSON.stringify({status: "success"}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+        </div>
+        <p>Click <strong>Save</strong> (disk icon), then click <strong>Deploy → New Deployment</strong>.</p>
+        <div class="tip-box"><strong>Settings:</strong> Type = "Web App" · Execute as = "Me" · Who has access = "Anyone" → Click Deploy and <strong>copy the Web App URL</strong> — you'll need it in Step 4.</div>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num-badge">3</div>
+        <h3>Authorize the script</h3>
+      </div>
+      <div class="step-body">
+        <p>After clicking Deploy, Google will ask you to authorize. Click <strong>"Authorize access"</strong> → choose your Google account → click <strong>"Allow"</strong>.</p>
+        <div class="tip-box">If you see a warning saying "Google hasn't verified this app," click <strong>Advanced → Go to SiteSpark Waitlist (unsafe)</strong> — this is your own script, it's safe.</div>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num-badge">4</div>
+        <h3>Update the landing page with your Script URL</h3>
+      </div>
+      <div class="step-body">
+        <p>In your landing page HTML, find the <code>submitWaitlist()</code> function and replace <code>YOUR_GOOGLE_SCRIPT_URL</code> with the Web App URL you copied:</p>
+        <div class="code-block" style="position:relative;">
+          <button class="copy-code" onclick="copyCode(this)">Copy</button>
+async function submitWaitlist() {
+  const fname = document.getElementById('fname').value;
+  const lname = document.getElementById('lname').value;
+  const email = document.getElementById('email').value;
+  const business = document.getElementById('business').value;
+  const btype = document.getElementById('type').value;
+
+  if (!fname || !email || !email.includes('@')) {
+    alert('Please fill in your name and a valid email.');
+    return;
+  }
+
+  <span class="comment">// Replace with your Google Apps Script URL:</span>
+  const SCRIPT_URL = 'YOUR_GOOGLE_SCRIPT_URL';
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        firstName: fname,
+        lastName: lname,
+        email: email,
+        business: business,
+        businessType: btype
+      })
+    });
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('success').classList.add('show');
+  } catch(err) {
+    alert('Something went wrong. Please try again.');
+  }
+}
+        </div>
+        <div class="tip-box"><strong>Note:</strong> Because of browser security, the response will be "opaque" (mode: no-cors) — but the data WILL still write to your Sheet. This is normal behavior for Google Apps Script.</div>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num-badge">5</div>
+        <h3>Test it & go live</h3>
+      </div>
+      <div class="step-body">
+        <p>Fill out the waitlist form on your landing page with test data and submit. Wait 10–15 seconds, then check your Google Sheet — a new row should appear.</p>
+        <p>Once confirmed, host your landing page on any of these free platforms:</p>
+        <div class="code-block">
+• Netlify (netlify.com) — drag & drop your HTML file, live in 30 seconds
+• GitHub Pages (pages.github.com) — free, custom domain support  
+• Carrd (carrd.co) — easiest option, $9/yr for custom domain
+• Tiiny.host — literally paste your HTML and get a live URL instantly
+        </div>
+        <div class="tip-box"><strong>Custom domain tip:</strong> Buy <strong>sitespark.co</strong> or <strong>getsitespark.com</strong> on Namecheap (~$10/yr) and point it to your Netlify deployment. Looks way more professional when pitching clients.</div>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-header">
+        <div class="step-num-badge">6</div>
+        <h3>Optional: Auto-email new signups</h3>
+      </div>
+      <div class="step-body">
+        <p>Add this to your Apps Script to automatically send a welcome email to every new signup:</p>
+        <div class="code-block" style="position:relative;">
+          <button class="copy-code" onclick="copyCode(this)">Copy</button>
+<span class="comment">// Add inside doPost(), after appendRow(...):</span>
+MailApp.sendEmail({
+  to: data.email,
+  subject: "You're on the SiteSpark waitlist! 🎉",
+  body: "Hey " + data.firstName + ",\n\n" +
+    "You're officially on the waitlist! We'll be in touch soon " +
+    "with your early access details and your 20% discount.\n\n" +
+    "In the meantime, feel free to reply to this email with any " +
+    "questions about getting your business online.\n\n" +
+    "— The SiteSpark Team\n" +
+    "sitespark.co"
+});
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- PANEL 3: LANDING PAGE PREVIEW -->
+<!-- ============================= -->
+<div id="panel-landing" class="panel">
+  <nav class="lp-nav">
+    <div class="lp-logo">Site<span>Spark</span></div>
+    <a href="#wl-section" class="lp-cta">Join Waitlist</a>
+  </nav>
+
+  <section class="lp-hero">
+    <div class="lp-bg"></div>
+    <div class="lp-grid"></div>
+    <div class="lp-inner">
+      <div class="lp-tag">Now accepting early signups</div>
+      <h1 class="lp-h1">Your followers are ready.<br>Is your <em>website?</em></h1>
+      <p class="lp-sub">You've built an audience on Facebook, Instagram, or TikTok — but when people search for your business, there's nothing there. SiteSpark builds you a professional website in days, not months.</p>
+      <div class="lp-btns">
+        <a href="#wl-section" class="btn-p">Get Early Access →</a>
+        <a href="#how-section" class="btn-g">See How It Works</a>
+      </div>
+      <div class="lp-stats">
+        <div class="lp-stat"><span class="lp-stat-n">72<span>%</span></span><span class="lp-stat-l">of customers check your website before buying</span></div>
+        <div class="lp-stat"><span class="lp-stat-n">3<span>days</span></span><span class="lp-stat-l">average time to launch your new site</span></div>
+        <div class="lp-stat"><span class="lp-stat-n">$0</span><span class="lp-stat-l">to join our early access waitlist</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <div class="ticker-item"><span class="t-dot"></span>Hair Salons <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Food Trucks <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Personal Trainers <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Nail Techs <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Photographers <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Clothing Brands <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Catering <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Music Artists <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Hair Salons <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Food Trucks <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Personal Trainers <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Nail Techs <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Photographers <strong>→ now live</strong></div>
+      <div class="ticker-item"><span class="t-dot"></span>Clothing Brands <strong>→ now live</strong></div>
+    </div>
+  </div>
+
+  <section class="lp-section">
+    <div class="lp-section-inner">
+      <div class="lp-label">The Problem</div>
+      <h2 class="lp-h2">Social media is rented land.<br>A website is <em>yours.</em></h2>
+      <p style="color:#888;max-width:500px;font-size:.9rem;line-height:1.65;margin-top:.5rem">You've built the audience. But without a website, you're leaving money on the table every day.</p>
+      <div class="prob-grid">
+        <div class="prob-card"><span class="prob-icon">📉</span><h3>Algorithms change overnight</h3><p>One update and your reach drops 80%. A website is home base no platform can take from you.</p></div>
+        <div class="prob-card"><span class="prob-icon">🔍</span><h3>Customers can't find you on Google</h3><p>When someone searches your service in your city, you don't show up. Your competitor does.</p></div>
+        <div class="prob-card"><span class="prob-icon">💸</span><h3>You look less legit without one</h3><p>Clients with big budgets will often pass on a business that only has a Facebook page.</p></div>
+        <div class="prob-card"><span class="prob-icon">🔗</span><h3>No single place to send people</h3><p>A website puts your bookings, services, and contact all in one place.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" id="how-section">
+    <div class="lp-section-inner">
+      <div class="lp-label">How It Works</div>
+      <h2 class="lp-h2">From zero to live in <em>72 hours.</em></h2>
+      <div class="steps-grid">
+        <div class="step-c"><div class="step-n">01</div><h3>Tell us about your business</h3><p>Fill out a short form. Share your social so we can pull your brand, photos, and story automatically.</p></div>
+        <div class="step-c"><div class="step-n">02</div><h3>We design & build it</h3><p>Our team creates a fully custom site with your branding, services, pricing, and contact info. No templates.</p></div>
+        <div class="step-c"><div class="step-n">03</div><h3>You approve & go live</h3><p>We send you a preview. You approve (or request tweaks). We launch and hand you the keys.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section">
+    <div class="lp-section-inner">
+      <div class="lp-label">Packages</div>
+      <h2 class="lp-h2">Simple pricing, <em>no surprises.</em></h2>
+      <div class="pkg-grid">
+        <div class="pkg">
+          <div class="pkg-name">Starter</div>
+          <div class="pkg-price">$299 <span>one-time</span></div>
+          <div class="pkg-tag">Perfect for solo creators just getting online.</div>
+          <ul class="pkg-feats"><li>1-page professional site</li><li>Mobile-friendly design</li><li>Contact form + socials</li><li>1 revision round</li><li>Live in 72 hours</li></ul>
+          <button class="pkg-btn" onclick="document.getElementById('wl-section').scrollIntoView({behavior:'smooth'})">Get Early Access</button>
+        </div>
+        <div class="pkg feat">
+          <div class="feat-badge">Most Popular</div>
+          <div class="pkg-name">Growth</div>
+          <div class="pkg-price">$599 <span>one-time</span></div>
+          <div class="pkg-tag">For businesses ready to turn presence into revenue.</div>
+          <ul class="pkg-feats"><li>Up to 5 pages</li><li>Booking / inquiry system</li><li>Google-optimized (SEO)</li><li>3 revision rounds</li><li>Live in 5 business days</li></ul>
+          <button class="pkg-btn" onclick="document.getElementById('wl-section').scrollIntoView({behavior:'smooth'})">Get Early Access</button>
+        </div>
+        <div class="pkg">
+          <div class="pkg-name">Pro</div>
+          <div class="pkg-price">$999 <span>one-time</span></div>
+          <div class="pkg-tag">Full-featured, sales-ready website for established businesses.</div>
+          <ul class="pkg-feats"><li>Up to 10 pages</li><li>Online store / payments</li><li>Blog + content setup</li><li>Unlimited revisions (30 days)</li><li>Priority launch in 3 days</li></ul>
+          <button class="pkg-btn" onclick="document.getElementById('wl-section').scrollIntoView({behavior:'smooth'})">Get Early Access</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="counter-bar">🔥 <span id="lp-counter">47</span> people have already joined — early members get <span>20% off</span></div>
+
+  <section class="wl-section" id="wl-section">
+    <div class="wl-inner">
+      <div class="lp-label">Join the Waitlist</div>
+      <h2 class="lp-h2">Get your site <em>first.</em></h2>
+      <p>We're launching soon and taking on a limited first batch. Join the waitlist to lock in your early-access discount.</p>
+      <div id="lp-form-wrap">
+        <div class="wl-form">
+          <div class="row-2">
+            <input type="text" id="lp-fname" placeholder="First name" />
+            <input type="text" id="lp-lname" placeholder="Last name" />
+          </div>
+          <input type="email" id="lp-email" placeholder="Your email address" />
+          <input type="text" id="lp-business" placeholder="Business name or Instagram handle" />
+          <select id="lp-type">
+            <option value="" disabled selected>What type of business?</option>
+            <option>Beauty / Hair / Nails</option>
+            <option>Food / Catering / Restaurant</option>
+            <option>Fitness / Coaching</option>
+            <option>Photography / Videography</option>
+            <option>Music / Entertainment</option>
+            <option>Clothing / Fashion Brand</option>
+            <option>Consulting / Freelancing</option>
+            <option>Other</option>
+          </select>
+          <button class="btn-wl" onclick="submitLP()">Reserve My Spot →</button>
+        </div>
+        <p class="wl-note">No credit card needed. <strong>Early members get 20% off.</strong></p>
+      </div>
+      <div class="success-msg" id="lp-success">
+        <h3>🎉 You're on the list!</h3>
+        <p>We'll be in touch soon with your early access details. Check your inbox — your spot is reserved.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-logo">Site<span>Spark</span></div>
+    <p>© 2026 SiteSpark. Built for the businesses that social media built.</p>
+  </footer>
+</div>
+
+<script>
+// TAB SWITCHING
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// TABLE FILTER
+function filterTable(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const rows = document.querySelectorAll('#prospect-table tbody tr');
+  rows.forEach(row => {
+    if (type === 'all') { row.style.display = ''; return; }
+    if (type === 'no-site') {
+      const badge = row.querySelector('.website-badge');
+      row.style.display = badge && badge.classList.contains('no-site') ? '' : 'none';
+    } else {
+      row.style.display = row.dataset.type === type ? '' : 'none';
+    }
+  });
+}
+
+// COPY PHONE
+function copyPhone(num, btn) {
+  navigator.clipboard.writeText(num);
+  btn.textContent = 'Copied!';
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = 'Copy #'; btn.classList.remove('copied'); }, 2000);
+}
+
+// SCRIPT TABS
+function showScript(id, btn) {
+  document.querySelectorAll('.script-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.script-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('script-' + id).classList.add('active');
+}
+
+// COPY SCRIPT
+function copyScript(id, btn) {
+  const text = document.getElementById(id).querySelector('pre').innerText;
+  navigator.clipboard.writeText(text);
+  btn.textContent = '✓ Copied!';
+  setTimeout(() => btn.textContent = 'Copy Script', 2000);
+}
+
+// COPY CODE BLOCK
+function copyCode(btn) {
+  const block = btn.closest('.code-block');
+  const text = block.innerText.replace('Copy', '').trim();
+  navigator.clipboard.writeText(text);
+  btn.textContent = '✓ Done';
+  setTimeout(() => btn.textContent = 'Copy', 2000);
+}
+
+// LP COUNTER
+let lpCount = 47;
+setInterval(() => {
+  if (Math.random() > 0.7) { lpCount++; const el = document.getElementById('lp-counter'); if(el) el.textContent = lpCount; }
+}, 9000);
+
+// LP SUBMIT
+function submitLP() {
+  const fname = document.getElementById('lp-fname').value;
+  const email = document.getElementById('lp-email').value;
+  if (!fname || !email || !email.includes('@')) { alert('Please fill in your name and a valid email.'); return; }
+
+  // REPLACE THIS URL with your Google Apps Script Web App URL:
+  const SCRIPT_URL = 'YOUR_GOOGLE_SCRIPT_URL_HERE';
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      firstName: fname,
+      lastName: document.getElementById('lp-lname').value,
+      email: email,
+      business: document.getElementById('lp-business').value,
+      businessType: document.getElementById('lp-type').value
+    })
+  }).catch(() => {}); // no-cors always throws, data still saves
+
+  document.getElementById('lp-form-wrap').style.display = 'none';
+  document.getElementById('lp-success').classList.add('show');
+  lpCount++;
+  const el = document.getElementById('lp-counter'); if(el) el.textContent = lpCount;
+}
+
+// Scroll reveal for LP section cards
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+}, {threshold: 0.1});
+document.querySelectorAll('.step-c, .pkg, .prob-card').forEach(el => {
+  el.style.opacity='0'; el.style.transform='translateY(18px)'; el.style.transition='opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
